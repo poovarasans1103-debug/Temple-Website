@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>கவுள்பாளையம் இளவரசி ஸ்ரீ மங்கள மாரியம்மன் கோயில்</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Noto Sans Tamil", Arial, sans-serif;
+            background: #fff8e7;
+            color: #4a2600;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(123, 30, 0, 0.96);
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            color: #ffd700;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(30, 10, 0, 0.45),
+                    rgba(30, 10, 0, 0.72)
+                ),
+                url("141359.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+
+            padding: 110px 20px 40px;
+        }
+
+        .hero-content {
+            max-width: 950px;
+        }
+
+        .temple-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            color: #ffd700;
+            text-shadow: 2px 3px 8px #000;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 23px;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 30px;
+            background: #e65100;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff9800;
+            transform: translateY(-3px);
+        }
+
+        /* ================= COMMON ================= */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 36px;
+            color: #8b2500;
+            margin-bottom: 45px;
+        }
+
+        /* ================= HISTORY ================= */
+
+        .about {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+            text-align: center;
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        /* ================= POOJA ================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px 25px;
+            text-align: center;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-top: 6px solid #e65100;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+        }
+
+        .card-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #a83200;
+            margin-bottom: 15px;
+            font-size: 23px;
+        }
+
+        .card p {
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* ================= FESTIVAL ================= */
+
+        .festival {
+            background:
+                linear-gradient(
+                    rgba(255,240,194,0.94),
+                    rgba(255,240,194,0.94)
+                );
+        }
+
+        .festival .cards {
+            grid-template-columns: repeat(3, 1fr);
+            max-width: 1200px;
+        }
+
+        .festival .card {
+            border-top-color: #c2185b;
+        }
+
+        /* ================= GALLERY ================= */
+
+        #gallery {
+            background: #fffaf0;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: #000;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.85)
+            );
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* ================= LOCATION ================= */
+
+        .location {
+            text-align: center;
+            background: #fff0c2;
+        }
+
+        .address {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            font-size: 19px;
+            line-height: 2;
+        }
+
+        .map-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #e65100;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+        }
+
+        .map-btn:hover {
+            background: #ff9800;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            background: linear-gradient(
+                135deg,
+                #7b1e00,
+                #4a0d00
+            );
+            color: white;
+        }
+
+        .contact .title {
+            color: #ffd700;
+        }
+
+        .contact-box {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(255,255,255,0.08);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .contact-box h3 {
+            color: #ffd700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .contact-box p {
+            font-size: 18px;
+            line-height: 2;
+        }
+
+        .phone {
+            color: white;
+            text-decoration: none;
+        }
+
+        .phone:hover {
+            color: #ffd700;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #250800;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: #ffd700;
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px;
+            }
+
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li a {
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cards,
+            .festival .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .hero {
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .title {
+                font-size: 28px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 430px;
+            }
+
+            section {
+                padding: 65px 5%;
+            }
+
+            .logo {
+                font-size: 17px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+    <div class="logo">
+        🛕 கவுள்பாளையம் இளவரசி
+    </div>
+
+    <ul>
+        <li><a href="#home">முகப்பு</a></li>
+        <li><a href="#about">வரலாறு</a></li>
+        <li><a href="#pooja">பூஜை</a></li>
+        <li><a href="#festival">திருவிழா</a></li>
+        <li><a href="#gallery">படங்கள்</a></li>
+        <li><a href="#location">இருப்பிடம்</a></li>
+        <li><a href="#contact">தொடர்பு</a></li>
+    </ul>
+
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="temple-icon">
+            🛕
+        </div>
+
+        <h1>
+            கவுள்பாளையம் இளவரசி<br>
+            ஸ்ரீ மங்கள மாரியம்மன் கோயில்
+        </h1>
+
+        <p>
+            நம் கிராமத்தின் காவல் தெய்வம் 🙏
+        </p>
+
+        <p>
+            "அம்மன் அருள் அனைவருக்கும் கிடைக்கட்டும்"
+        </p>
+
+        <a href="#about" class="btn">
+            கோவில் பற்றி அறிய
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= HISTORY ================= -->
+
+<section id="about">
+
+    <h2 class="title">
+        🕉️ கோவில் வரலாறு
+    </h2>
+
+    <div class="about">
+
+        <p>
+            எங்கள் கிராமத்தில் அமைந்துள்ள அருள்மிகு
+            ஸ்ரீ மங்கள மாரியம்மன் திருக்கோவில் பல
+            தலைமுறைகளாக பக்தர்களின் நம்பிக்கைக்கும்
+            வழிபாட்டிற்கும் முக்கியமான இடமாக
+            விளங்கி வருகிறது.
+        </p>
+
+        <br>
+
+        <p>
+            கிராம மக்களின் ஒற்றுமை, நம்பிக்கை மற்றும்
+            பாரம்பரியத்தை பிரதிபலிக்கும் வகையில்
+            இக்கோவில் அமைந்துள்ளது.
+            ஆண்டுதோறும் சிறப்பான திருவிழாக்கள் மற்றும்
+            பூஜைகள் நடைபெறுகின்றன.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= POOJA ================= -->
+
+<section id="pooja">
+
+    <h2 class="title">
+        🙏 பூஜை & நேரங்கள்
+    </h2>
+
+    <div class="cards">
+
+        <!-- மாலை பூஜை -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🪔
+            </div>
+
+            <h3>
+                மாலை பூஜை
+            </h3>
+
+            <p>
+                மாலை 5:30 PM
+                <br>
+                முதல்
+                <br>
+                7:30 PM வரை
+            </p>
+
+        </div>
+
+        <!-- சிறப்பு பூஜை -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🌺
+            </div>
+
+            <h3>
+                சிறப்பு பூஜை
+            </h3>
+
+            <p>
+                வெள்ளிக்கிழமை
+                <br>
+                மற்றும்
+                <br>
+                அமாவாசை நாட்களில்
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FESTIVALS ================= -->
+
+<section class="festival" id="festival">
+
+    <h2 class="title">
+        🎉 முக்கிய திருவிழாக்கள்
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-icon">
+                🌺
+            </div>
+
+            <h3>
+                அம்மன் திருவிழா
+            </h3>
+
+            <p>
+                ஆண்டுதோறும் சிறப்பாக நடைபெறும்
+                முக்கியமான திருவிழா.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">
+                🌸
+            </div>
+
+            <h3>
+                ஆடி மாத வளைகாப்பு
+            </h3>
+
+            <p>
+                ஆண்டுதோறும் ஆடி மாதம்
+                திருவாதிப்பூரம் அன்று
+                அம்மனுக்கு வளைகாப்பு விழா
+                சிறப்பாக நடைபெறும்.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">
+                🥁
+            </div>
+
+            <h3>
+                அம்மன் ஊர்வலம்
+            </h3>
+
+            <p>
+                மேளதாளங்களுடன் அம்மன்
+                ஊர்வலம் சிறப்பாக நடைபெறும்.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section id="gallery">
+
+    <h2 class="title">
+        📸 கோவில் புகைப்படங்கள்
+    </h2>
+
+    <div class="gallery">
+
+        <div class="gallery-item">
+            <img src="141359.jpg"
+                 alt="ஸ்ரீ மங்கள மாரியம்மன் கோயில் திருவிழா">
+            <div class="gallery-caption">
+                🛕 கோவில் திருவிழா
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141365.jpg"
+                 alt="அம்மன் அலங்காரம்">
+            <div class="gallery-caption">
+                🌺 அம்மன் அலங்காரம்
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141367.jpg"
+                 alt="அம்மன் திருவிழா">
+            <div class="gallery-caption">
+                🙏 சிறப்பு வழிபாடு
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141357.jpg"
+                 alt="கோவில் ஊர்வலம்">
+            <div class="gallery-caption">
+                🥁 அம்மன் ஊர்வலம்
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141356.jpg"
+                 alt="மாரியம்மன்">
+            <div class="gallery-caption">
+                🌸 மாரியம்மன் திருக்கோலம்
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141355.jpg"
+                 alt="அம்மன் அலங்காரம்">
+            <div class="gallery-caption">
+                🪔 சிறப்பு அலங்காரம்
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141358.jpg"
+                 alt="திருவிழா">
+            <div class="gallery-caption">
+                🎉 திருவிழா நிகழ்வு
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141360.jpg"
+                 alt="கோவில் பக்தர்கள்">
+            <div class="gallery-caption">
+                🙏 பக்தர்கள்
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="141366.jpg"
+                 alt="அம்மன் வளைகாப்பு விழா">
+            <div class="gallery-caption">
+                🌸 அம்மன் வளைகாப்பு விழா
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LOCATION ================= -->
+
+<section class="location" id="location">
+
+    <h2 class="title">
+        📍 கோவில் அமைவிடம்
+    </h2>
+
+    <div class="address">
+
+        <strong>
+            🛕 ஸ்ரீ மங்கள மாரியம்மன் கோயில்
+        </strong>
+
+        <br><br>
+
+        காளியம்மன் நகர்,
+        <br>
+        கவுள்பாளையம்,
+        <br>
+        பெரம்பலூர் மாவட்டம் – 621220
+
+        <br><br>
+
+        <a
+            class="map-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Kavulpalayam%2C%20Perambalur%2C%20Tamil%20Nadu%20621220"
+            target="_blank">
+            📍 Google Maps-ல் பார்க்க
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <h2 class="title">
+        📞 தொடர்புக்கு
+    </h2>
+
+    <div class="contact-box">
+
+        <h3>
+            கோவில் நிர்வாகம்
+        </h3>
+
+        <h3>
+            தர்மகர்த்தா:
+        </h3>
+
+        <p>
+            R. தனராசு
+            <br>
+            A. பெருமாள்
+            <br>
+            T. வெங்கடேஷ்
+        </p>
+
+        <h3>
+            பூசாரி:
+        </h3>
+
+        <p>
+            D. ராஜா
+        </p>
+
+        <h3>
+            📱 Phone
+        </h3>
+
+        <p>
+
+            <a class="phone" href="tel:+918220183455">
+                +91 82201 83455
+            </a>
+
+            <br>
+
+            <a class="phone" href="tel:+917530055680">
+                +91 75300 55680
+            </a>
+
+            <br>
+
+            <a class="phone" href="tel:+919047760952">
+                +91 90477 60952
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+        © 2026
+        <strong>
+            கவுள்பாளையம் இளவரசி
+            ஸ்ரீ மங்கள மாரியம்மன் கோயில்
+        </strong>
+    </p>
+
+    <p>
+        🙏 அம்மன் அருள் அனைவருக்கும் கிடைக்கட்டும் 🙏
+    </p>
+
+</footer>
+
+</body>
+</html>
